@@ -1,0 +1,20 @@
+"""Default values for configurable settings (stored in the system_settings table)."""
+DEFAULT_SETTINGS = {
+    "rule.window_seconds": ("10", "Analysis window length (seconds)"),
+    "rule.max_modifications": ("20", "Modifications per window before flagging"),
+    "rule.max_renames": ("10", "Renames per window before flagging"),
+    "rule.max_deletions": ("10", "Deletions per window before flagging"),
+    "rule.max_extension_changes": ("8", "Renames that change the file extension per window"),
+    "rule.integrity_changes": ("3", "Files with changed SHA-256 hash before flagging"),
+    "rule.combined_min_indicators": ("2", "Indicators needed for the combined-indicators rule"),
+    "integrity.points_per_change": ("20", "Integrity risk points per changed file (max 100)"),
+    "weight.rule": ("0.40", "Weight of rule-based risk in final score"),
+    "weight.ml": ("0.35", "Weight of ML anomaly risk in final score"),
+    "weight.integrity": ("0.25", "Weight of integrity risk in final score"),
+    "severity.medium": ("30", "Minimum final score for Medium"),
+    "severity.high": ("60", "Minimum final score for High"),
+    "severity.critical": ("80", "Minimum final score for Critical"),
+    "escalation.component_floor": ("80", "A single component at/above this keeps severity at least High (two = Critical)"),
+    "response.auto_suspend_critical": ("false", "Automatically suspend monitoring on a Critical incident"),
+    "ml.enabled": ("true", "Use the Isolation Forest anomaly detector"),
+}

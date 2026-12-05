@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.env
+*.db
+node_modules/
+dist/
+monitored_test_dir/*
+!monitored_test_dir/.gitkeep
+logs/

@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+sqlalchemy
+watchdog
+scikit-learn
+pandas
+numpy
+joblib
+argon2-cffi
+pyjwt
+python-multipart
+python-dotenv
+pytest
+httpx
