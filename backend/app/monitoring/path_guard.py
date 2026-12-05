@@ -51,7 +51,9 @@ def resolve_authorized_dir(requested: str) -> Path:
     except (OSError, RuntimeError, ValueError) as exc:
         raise PathNotAuthorized("Invalid path") from exc
 
-    if full != root_str and not full.startswith(root_str + os.sep):
+    if full == root_str:
+        return root
+    if not full.startswith(root_str + os.sep):
         raise PathNotAuthorized("Directory is outside the authorized test area")
     if not os.path.isdir(full):
         raise PathNotAuthorized("Directory does not exist")
