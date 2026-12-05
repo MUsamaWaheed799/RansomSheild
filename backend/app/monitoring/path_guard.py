@@ -3,6 +3,7 @@
 Every path is fully resolved (".." and symlinks followed) BEFORE it is compared
 with the authorized root, so traversal tricks cannot escape the sandbox.
 """
+import os
 from pathlib import Path
 
 from app.core.config import settings
@@ -43,16 +44,15 @@ def resolve_authorized_dir(requested: str) -> Path:
         raise PathNotAuthorized("Invalid path")
 
     root = authorized_root()
-    candidate = Path(requested.strip()).expanduser()
-    if not candidate.is_absolute():
-        candidate = root / candidate
+    root_str = os.path.realpath(str(root))
     try:
-        candidate = candidate.resolve()
-    except (OSError, RuntimeError) as exc:
+        # absolute input stays absolute; relative input is anchored to the root
+        full = os.path.realpath(os.path.join(root_str, requested.strip()))
+    except (OSError, RuntimeError, ValueError) as exc:
         raise PathNotAuthorized("Invalid path") from exc
 
-    if not (candidate == root or root in candidate.parents):
+    if full != root_str and not full.startswith(root_str + os.sep):
         raise PathNotAuthorized("Directory is outside the authorized test area")
-    if not candidate.is_dir():
+    if not os.path.isdir(full):
         raise PathNotAuthorized("Directory does not exist")
-    return candidate
+    return Path(full)
